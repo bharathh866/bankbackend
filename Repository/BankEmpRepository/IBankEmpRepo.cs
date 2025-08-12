@@ -3,6 +3,7 @@ using Infinity_Bank.Models;
 using Infinity_Bank.Models.DTO;
 using  Infinity_Bank.Models.DTO.Accounts;
 using Infinity_Bank.Models.DTO.AccountsDto;
+using Infinity_Bank.Models.DTO.LoansDto;
 namespace Infinity_Bank.Repository.BankEmpRepository
 {
     public interface IBankEmpRepo
@@ -20,6 +21,6 @@ namespace Infinity_Bank.Repository.BankEmpRepository
 
         Task<List<AccountDto>> GetAllDeletionRequests();
         Task<bool> ApproveLoanAsync(int loanId, bool isApproved);
-        Task<IEnumerable<Loan>> GetLoansByStatusAsync(string status);
+        Task<IEnumerable<LoanDto>> GetLoansByStatusAsync(string status);
     }
 }

@@ -2,6 +2,7 @@
 using Infinity_Bank.Models.DTO;
 using Infinity_Bank.Models.DTO.Accounts;
 using Infinity_Bank.Models.DTO.AccountsDto;
+using Infinity_Bank.Models.DTO.LoansDto;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
 
@@ -125,13 +126,32 @@ namespace Infinity_Bank.Repository.BankEmpRepository
             await _dbContext.SaveChangesAsync();
             return true;
         }
-        public async Task<IEnumerable<Loan>> GetLoansByStatusAsync(string status)
+        public async Task<IEnumerable<LoanDto>> GetLoansByStatusAsync(string status)
         {
             return await _dbContext.Loans
                 .Include(l => l.LoanType)
                 .Where(l => l.Status == status && !l.IsDeleted)
+                .Select(l => new LoanDto
+                {
+                    LoanId = l.LoanId,
+                    UserId = l.UserId,
+                    Amount = l.Amount,
+                    InterestRate = l.InterestRate,
+                    Duration = l.Duration,
+                    Status = l.Status,
+                    CreatedOn = l.CreatedOn,
+                    ApprovedOn = l.ApprovedOn,
+                    LoanType = new LoanTypeDto
+                    {
+                        LoanTypeId = l.LoanType.LoanTypeId,
+                        LoanName = l.LoanType.LoanName,
+                        InterestRate = l.LoanType.InterestRate,
+                        TenureInMonths = l.LoanType.TenureInMonths
+                    }
+                })
                 .ToListAsync();
         }
+
 
 
     }
