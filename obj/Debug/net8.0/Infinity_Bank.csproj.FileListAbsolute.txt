@@ -177,3 +177,4 @@ C:\Users\bhara\source\repos\Infinity_Bank\Infinity_Bank\obj\Debug\net8.0\Infinit
 C:\Users\bhara\source\repos\Infinity_Bank\Infinity_Bank\obj\Debug\net8.0\ref\Infinity_Bank.dll
 C:\Users\bhara\source\repos\Infinity_Bank\Infinity_Bank\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
 C:\Users\bhara\source\repos\Infinity_Bank\Infinity_Bank\bin\Debug\net8.0\microsoft.identitymodel.dll
+C:\Users\bhara\source\repos\Infinity_Bank\Infinity_Bank\obj\Debug\net8.0\Infinity_Bank.sourcelink.json

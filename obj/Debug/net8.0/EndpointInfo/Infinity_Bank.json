@@ -295,6 +295,48 @@
         }
       }
     },
+    "/api/BankEmp/pending": {
+      "get": {
+        "tags": [
+          "BankEmp"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/BankEmp/{loanId}/approve": {
+      "post": {
+        "tags": [
+          "BankEmp"
+        ],
+        "parameters": [
+          {
+            "name": "loanId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "approve",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/Loan/types": {
       "get": {
         "tags": [

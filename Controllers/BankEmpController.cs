@@ -65,6 +65,24 @@ namespace Infinity_Bank.Controllers
                var accdel=await _BankEmpRepo.ApproveRejectAccountDeletion(accountId);
                return Ok(accdel);
         }
+
+
+    [HttpGet("pending")]
+        public async Task<IActionResult> GetPendingLoans()
+        {
+            var pendingLoans = await _BankEmpRepo.GetLoansByStatusAsync("Pending");
+            return Ok(pendingLoans);
+        }
+
+        // Approve or reject a loan
+        [HttpPost("{loanId}/approve")]
+        public async Task<IActionResult> ApproveLoan(int loanId, [FromQuery] bool approve)
+        {
+            var result = await _BankEmpRepo.ApproveLoanAsync(loanId, approve);
+            if (!result) return NotFound("Loan not found");
+
+            return Ok(new { Message = approve ? "Loan approved" : "Loan rejected" });
+        }
     }
 
 }

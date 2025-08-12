@@ -142,6 +142,27 @@
   },
   {
     "ContainingType": "Infinity_Bank.Controllers.BankEmpController",
+    "Method": "ApproveLoan",
+    "RelativePath": "api/BankEmp/{loanId}/approve",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "loanId",
+        "Type": "System.Int32",
+        "IsRequired": true
+      },
+      {
+        "Name": "approve",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Infinity_Bank.Controllers.BankEmpController",
     "Method": "GetAllTransAllTransactionsUser",
     "RelativePath": "api/BankEmp/admin/all-transactions",
     "HttpMethod": "GET",
@@ -180,6 +201,16 @@
         "IsRequired": true
       }
     ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "Infinity_Bank.Controllers.BankEmpController",
+    "Method": "GetPendingLoans",
+    "RelativePath": "api/BankEmp/pending",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
     "ReturnTypes": []
   },
   {

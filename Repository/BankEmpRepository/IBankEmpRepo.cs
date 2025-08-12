@@ -19,6 +19,7 @@ namespace Infinity_Bank.Repository.BankEmpRepository
         Task<string> ApproveRejectAccountDeletion(int accountId);
 
         Task<List<AccountDto>> GetAllDeletionRequests();
-
+        Task<bool> ApproveLoanAsync(int loanId, bool isApproved);
+        Task<IEnumerable<Loan>> GetLoansByStatusAsync(string status);
     }
 }

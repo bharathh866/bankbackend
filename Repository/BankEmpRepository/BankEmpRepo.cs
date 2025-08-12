@@ -112,6 +112,27 @@ namespace Infinity_Bank.Repository.BankEmpRepository
 
          
         }
+        public async Task<bool> ApproveLoanAsync(int loanId, bool isApproved)
+        {
+            var loan = await _dbContext.Loans.FirstOrDefaultAsync(l => l.LoanId == loanId && !l.IsDeleted);
+            if (loan == null) return false;
+
+            loan.Status = isApproved ? "Approved" : "Rejected";
+
+            if (isApproved)
+                loan.ApprovedOn = DateTime.UtcNow;
+
+            await _dbContext.SaveChangesAsync();
+            return true;
+        }
+        public async Task<IEnumerable<Loan>> GetLoansByStatusAsync(string status)
+        {
+            return await _dbContext.Loans
+                .Include(l => l.LoanType)
+                .Where(l => l.Status == status && !l.IsDeleted)
+                .ToListAsync();
+        }
+
 
     }
 }

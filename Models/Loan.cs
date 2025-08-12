@@ -25,9 +25,9 @@ namespace Infinity_Bank.Models
         public float InterestRate { get; set; }
 
         [Required]
-        public int Duration { get; set; } // in months
+        public int Duration { get; set; } 
 
-        public string Status { get; set; } = "Pending"; // Pending, Approved, Rejected, Closed
+        public string Status { get; set; } = "Pending"; 
 
         public DateTime CreatedOn { get; set; } = DateTime.Now;
         public DateTime? ApprovedOn { get; set; }
