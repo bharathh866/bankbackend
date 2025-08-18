@@ -25,7 +25,7 @@ namespace Infinity_Bank.Repository.LoanRepository
                 .FirstOrDefaultAsync(lt => lt.LoanTypeId == loanTypeId && !lt.IsDeleted);
         }
 
-        // Loans
+        
         public async Task<Loan> ApplyForLoanAsync(Loan loan)
         {
             _dbContext.Loans.Add(loan);

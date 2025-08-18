@@ -1,5 +1,6 @@
 using Infinity_Bank.Models;
 using Infinity_Bank.Models.Authentication;
+using Infinity_Bank.Repositories;
 using Infinity_Bank.Repository.AccountRepository;
 using Infinity_Bank.Repository.AdminRepository;
 using Infinity_Bank.Repository.BankEmpRepository;
@@ -86,7 +87,9 @@ builder.Services.AddCors(options =>
         policy
             .WithOrigins("http://localhost:5173") // Frontend origin
             .AllowAnyMethod()
-            .AllowAnyHeader());
+            .AllowAnyHeader()
+            .AllowCredentials()
+            );
 });
 
 

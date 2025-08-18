@@ -19,7 +19,7 @@ namespace Infinity_Bank.Models
         [Required]
         public DateTime PaymentDate { get; set; } = DateTime.Now;
 
-        public string? PaymentMode { get; set; } // "Online", "Cash", etc.
+        public string? PaymentMode { get; set; } 
 
    
     }

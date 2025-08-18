@@ -1,8 +1,11 @@
 ﻿using Infinity_Bank.Models;
 using Infinity_Bank.Models.Authentication;
+using Infinity_Bank.Models.DTO.AccountsDto;
+using Infinity_Bank.Models.DTO.TransactionsDto;
 using Infinity_Bank.Models.DTO.UsersDto;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Data;
@@ -11,7 +14,7 @@ using System.Security.Claims;
 using System.Text;
 namespace Infinity_Bank.Repository.UserRepository
 {
-    public class UserRepo:IUserRepo
+    public class UserRepo : IUserRepo
     {
         private readonly BankDbContext _dbContext;
         private readonly IPasswordHasher<User> _passwordHasher;
@@ -25,39 +28,21 @@ namespace Infinity_Bank.Repository.UserRepository
             _passwordHasher = passwordHasher;
             _tokenService = tokenService;
         }
-        //public async Task<UserDto> GetUserById(int id)
-        //{
-        //    var user = await _dbContext.Users.FindAsync(id);
-
-        //    if (user == null)
-        //    {
-        //        return null;
-
-        //    }
-        //        return new UserDto
-        //        {
-        //            UserId = user.UserId,
-        //            Name = user.FullName,
-        //            Email = user.Email
-        //        };
-
-            
-        //}
+     
         public async Task<string> RegisterUser(RegisterUserDto userdto)
         {
-            // Check if user with email exists
+       
             var existingUser = await _dbContext.Users.FirstOrDefaultAsync(u => u.Email == userdto.Email);
             if (existingUser != null)
             {
                 throw new Exception("User with this email already exists.");
             }
 
-            // Normalize roles: if no roles sent, default to ["Customer"]
+       
             var roles = (userdto.Roles != null && userdto.Roles.Any())
                         ? userdto.Roles.Select(r => r.Trim()).Distinct().ToList()
                         : new List<string> { "Customer" };
 
-            // Determine if the user is bank employee based on roles
             bool isBankEmployee = roles.Contains("BankEmployee");
             bool isAdmin = roles.Contains("Admin");
 
@@ -68,10 +53,10 @@ namespace Infinity_Bank.Repository.UserRepository
                 PhoneNumber = userdto.Phone,
                 Address = userdto.Address,
                 Email = userdto.Email,
-                Password = userdto.Password, 
+                Password = userdto.Password,
                 DateOfBirth = userdto.DateOfBirth,
                 Roles = roles,
-                
+
                 IsApproved = !isBankEmployee,
                 IsDeleted = false
             };
@@ -90,7 +75,7 @@ namespace Infinity_Bank.Repository.UserRepository
 
         public async Task<LoginResponseDto> LoginUserAsync(LoginRequestDto loginDto)
         {
-            var user = await _dbContext.Users.FirstOrDefaultAsync(u => u.Email == loginDto.Email && u.Password==loginDto.Password);
+            var user = await _dbContext.Users.FirstOrDefaultAsync(u => u.Email == loginDto.Email && u.Password == loginDto.Password);
             if (user == null)
                 return null;
 
@@ -110,15 +95,15 @@ namespace Infinity_Bank.Repository.UserRepository
                 Roles = user.Roles?.ToList() ?? new List<string>(),
                 AccessToken = accessToken,
                 RefreshToken = refreshToken,
-                UserName=user.FullName
+                UserName = user.FullName
             };
         }
         public async Task<bool> AccountCloseRequest(int AccountId)
         {
-            var account =await _dbContext.Accounts.FirstOrDefaultAsync(a=>a.AccountId == AccountId &&!a.IsDeleted);
+            var account = await _dbContext.Accounts.FirstOrDefaultAsync(a => a.AccountId == AccountId && !a.IsDeleted);
 
 
-            if (account == null )
+            if (account == null)
             {
                 return false;
             }
@@ -127,32 +112,58 @@ namespace Infinity_Bank.Repository.UserRepository
             return true;
 
         }
-        private string GenerateJwtToken(User user)
+        public async Task<IEnumerable<AcDto>> GetAccountsByUserIdAsync(int userId)
         {
-            var authClaims = new List<Claim>
+            // If you have an Account entity linked to UserId
+            return await _dbContext.Accounts
+                .Where(a => a.UserId == userId && !a.IsDeleted)
+                .Select(a => new AcDto
+                {
+                    AccountId = a.AccountId,
+                    AccountNumber = a.AccountNumber,
+                    AccountType = a.AccountType
+                })
+                .ToListAsync();
+        }
+
+
+      
+        public async Task<IEnumerable<TransactionDto>> GetTransactionsForAccountAsync(
+     int accountId, DateTime? from = null, DateTime? to = null)
         {
-            new Claim(ClaimTypes.Name, user.Email),
-            new Claim(ClaimTypes.NameIdentifier, user.UserId.ToString()),
-            new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
-        };
-            foreach (var role in user.Roles)
+            var query = _dbContext.Transactions
+                .Where(t => t.AccountId == accountId);
+
+            if (from.HasValue)
             {
-                authClaims.Add(new Claim(ClaimTypes.Role, role));
+                var fromDateTime = from.Value.Date;
+                query = query.Where(t => t.TransactionDate >= fromDateTime);
+            }
+            if (to.HasValue)
+            {
+                var toDateTime = to.Value.Date.AddDays(1).AddTicks(-1);
+                query = query.Where(t => t.TransactionDate <= toDateTime);
             }
 
-            var authSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["Jwt:Key"]));
-            var token = new JwtSecurityToken(
-                issuer: _config["Jwt:Issuer"],
-                audience: _config["Jwt:Issuer"],
-                expires: DateTime.UtcNow.AddHours(2),
-                claims: authClaims,
-                signingCredentials: new SigningCredentials(authSigningKey, SecurityAlgorithms.HmacSha256)
-            );
-
-            return new JwtSecurityTokenHandler().WriteToken(token);
+            return await query
+                .OrderByDescending(t => t.TransactionDate)
+                .Select(t => new TransactionDto
+                {
+                    TransactionId = t.TransactionId,
+                    TransactionType = t.TransactionType,
+                    Amount = t.Amount,
+                    TransactionDate = t.TransactionDate,
+                    Description = t.Description,
+                    ToAccountNumber = t.ToAccountNumber
+                })
+                .ToListAsync();
         }
 
 
 
+
     }
+
+
 }
+

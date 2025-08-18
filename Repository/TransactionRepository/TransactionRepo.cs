@@ -16,7 +16,7 @@ namespace Infinity_Bank.Repository.TransactionRepository
             if (request.Amount <= 0)
                 throw new ArgumentException("Transfer amount must be greater than zero.");
 
-            // Validate source account belongs to the current user and is active
+            
             var fromAccount = await _dbContext.Accounts
                 .FirstOrDefaultAsync(a => a.AccountId == request.FromAccountId && a.IsActive && a.UserId == currentUserId);
 
@@ -26,7 +26,7 @@ namespace Infinity_Bank.Repository.TransactionRepository
             if (fromAccount.Balance < request.Amount)
                 throw new ArgumentException("Insufficient balance.");
 
-            // Validate destination account exists and is active
+           
             var toAccount = await _dbContext.Accounts
                 .FirstOrDefaultAsync(a => a.AccountNumber == request.ToAccountNumber && a.IsActive);
 

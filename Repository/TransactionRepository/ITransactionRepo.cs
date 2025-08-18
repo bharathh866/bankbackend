@@ -1,4 +1,5 @@
 ﻿using Infinity_Bank.Models.DTO;
+using Infinity_Bank.Models.DTO.TransactionsDto;
 
 namespace Infinity_Bank.Repository.TransactionRepository
 {
@@ -9,5 +10,7 @@ namespace Infinity_Bank.Repository.TransactionRepository
         public Task<string> Deposit(DepositDto dto);
 
         public  Task<string> Withdraw(WithdrawDto dto);
+
+
     }
 }

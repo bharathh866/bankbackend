@@ -115,9 +115,9 @@ namespace Infinity_Bank.Repository.AccountRepository
             if (account == null)
                 return false;
 
-            // For example, mark IsActive false as closure request
+            
             account.IsActive = false;
-            // Or you may maintain a separate flag for requested closure
+           
             await _dbContext.SaveChangesAsync();
             return true;
         }

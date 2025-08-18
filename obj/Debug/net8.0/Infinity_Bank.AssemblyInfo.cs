@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Infinity_Bank")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+31cc7fab8633a59e30888fba1afa7be7531184fe")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+5656b98e5dbfa599dfbb2a42b8b089d895aacf5e")]
 [assembly: System.Reflection.AssemblyProductAttribute("Infinity_Bank")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Infinity_Bank")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
